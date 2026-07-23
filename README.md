@@ -1,144 +1,223 @@
-# Pneumonia, COVID-19, and Tuberculosis Detection from Chest X-rays
+# 🩺 Chest X-ray Multi-Disease Detection using Deep Learning
 
-This project focuses on a practical healthcare AI problem: identifying major respiratory diseases from chest X-ray images.  
-I built a multi-class PyTorch pipeline to classify **Pneumonia**, **COVID-19**, and **Tuberculosis**, compare strong CNN backbones, and generate Grad-CAM visual explanations that make predictions easier to interpret.
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-DeepLearning-red)
+![OpenCV](https://img.shields.io/badge/OpenCV-ComputerVision-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-The goal is not only high accuracy, but also a workflow that is reproducible, explainable, and easy to present in interviews, resumes, and GitHub portfolios.
+A deep learning-based medical image classification system that automatically detects **COVID-19**, **Pneumonia**, and **Tuberculosis** from chest X-ray images using transfer learning and explainable AI.
 
-## Why This Project
+---
 
-Chest X-ray interpretation can be difficult and time-sensitive. A robust deep learning model can support clinicians by:
+## 📌 Overview
 
-- quickly flagging likely disease patterns,
-- providing a second opinion in screening workflows,
-- and highlighting image regions that influenced the model decision.
+This project builds an end-to-end deep learning pipeline for multi-class disease classification from chest X-rays. Multiple CNN architectures were evaluated to identify the best-performing model while incorporating **Grad-CAM** for model interpretability.
 
-This repository is designed as a full experiment pipeline, from data preparation to model comparison and explainability.
+### Key Highlights
 
-## What I Built
+- ✅ Multi-class disease classification
+- ✅ Transfer Learning
+- ✅ CNN architecture comparison
+- ✅ Explainable AI using Grad-CAM
+- ✅ Automated training pipeline
+- ✅ Performance benchmarking
 
-- **Multi-class disease classifier** for:
-  - `COVID19`
-  - `PNEUMONIA`
-  - `TURBERCULOSIS`
-- **Architecture comparison** across:
-  - custom `cnn`
-  - `resnet50`
-  - `densenet121`
-  - `efficientnet_b0`
-- **Transfer learning** using ImageNet-pretrained weights for deep backbones.
-- **Heavy data augmentation** to improve generalization.
-- **Early stopping + checkpointing** to avoid overfitting and keep the best model.
-- **Grad-CAM** heatmaps for clinician-facing model explanations.
+---
 
-## Dataset Description
+## 🚀 Features
 
-Input archive used in this project: `archive (3).zip`
+- Detects:
+  - COVID-19
+  - Pneumonia
+  - Tuberculosis
 
-Original archive contains `train`, `val`, and `test` folders.  
-The source dataset includes a `NORMAL` class, but this project intentionally filters to the three disease classes to align with the task statement.
+- Compared multiple deep learning architectures:
+  - CNN
+  - ResNet50
+  - DenseNet121
+  - EfficientNet-B0
 
-### Important class-name note
+- Uses:
+  - Transfer Learning
+  - Data Augmentation
+  - Early Stopping
+  - AdamW Optimizer
+  - Cosine Annealing Scheduler
+  - Label Smoothing
+  - Grad-CAM Visualization
 
-In the dataset, the tuberculosis folder is spelled as `TURBERCULOSIS`.  
-The training pipeline keeps this exact folder name for compatibility, but displays it as **TUBERCULOSIS** in logs and outputs.
+---
 
-### Prepared dataset structure
+## 🏗️ Project Architecture
 
-- `dataset/train/<class_name>/...`
-- `dataset/val/<class_name>/...`
-- `dataset/test/<class_name>/...`
+```text
+Chest X-ray
+      │
+      ▼
+Data Preprocessing
+      │
+      ▼
+Data Augmentation
+      │
+      ▼
+Deep Learning Model
+(CNN / ResNet / DenseNet / EfficientNet)
+      │
+      ▼
+Prediction
+      │
+      ▼
+Grad-CAM Visualization
+```
 
-## Repository Files
+---
 
-- `prepare_data.py` - extracts archive and prepares 3-class dataset.
-- `train_compare.py` - trains models and exports benchmark results.
-- `gradcam.py` - creates Grad-CAM overlays for trained checkpoints.
-- `requirements.txt` - dependencies.
-- `outputs/` - generated artifacts (created after training).
+## 📂 Dataset Structure
 
-## Installation
+```
+dataset/
+│
+├── train/
+│   ├── COVID19
+│   ├── PNEUMONIA
+│   └── TURBERCULOSIS
+│
+├── val/
+│
+└── test/
+```
 
-### Windows (PowerShell)
+---
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Language | Python |
+| Framework | PyTorch |
+| Computer Vision | OpenCV |
+| ML | Transfer Learning |
+| Visualization | Grad-CAM |
+| Data | NumPy, Pandas |
+| Plotting | Matplotlib |
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/Pooja3706/Multi-Disease-X-ray-Detection.git
+
+cd Multi-Disease-X-ray-Detection
+
 pip install -r requirements.txt
 ```
 
-## How to Run
+---
 
-### 1) Prepare data
+## ▶️ Run Project
 
-```powershell
-python prepare_data.py --zip-path "archive (3).zip" --extract-dir raw_dataset --target-dir dataset
+### Prepare Dataset
+
+```bash
+python prepare_data.py
 ```
 
-### 2) Train all models and compare
+### Train Models
 
-```powershell
-python train_compare.py --data-root dataset --output-dir outputs --epochs 20 --batch-size 32
+```bash
+python train_compare.py
 ```
 
-Default model list:
+### Generate Grad-CAM
 
-- `cnn`
-- `resnet50`
-- `densenet121`
-- `efficientnet_b0`
-
-### 3) Generate Grad-CAM explanation
-
-```powershell
-python gradcam.py --checkpoint outputs/densenet121_best.pt --image "dataset/test/COVID19/COVID19(460).jpg" --output outputs/gradcam_densenet121.png
+```bash
+python gradcam.py
 ```
 
-## Output Artifacts
+---
 
-After training, the project saves:
+## 📊 Model Comparison
 
-- `outputs/*_best.pt` - best checkpoint per model (based on validation accuracy).
-- `outputs/*_classification_report.json` - precision, recall, F1-score on test split.
-- `outputs/model_comparison.csv` - final benchmark table (best for resume reporting).
-- `outputs/model_comparison.json` - benchmark in JSON format.
+| Model | Transfer Learning | Explainability |
+|--------|------------------|---------------|
+| CNN | ❌ | ❌ |
+| ResNet50 | ✅ | ✅ |
+| DenseNet121 | ✅ | ✅ |
+| EfficientNet-B0 | ✅ | ✅ |
 
-## Training Strategy (Short Technical Overview)
+---
 
-- Input images are resized and normalized for ImageNet-based backbones.
-- Augmentations include random resized crop, horizontal flip, rotation, affine shifts, and color jitter.
-- Loss: cross-entropy with label smoothing.
-- Optimizer: AdamW with cosine annealing LR schedule.
-- Early stopping controlled with `--patience`.
-- Best checkpoint selected by validation accuracy, then evaluated on test split.
+## 📈 Output Files
 
-## Runtime Expectations
+```
+outputs/
 
-Training time depends heavily on hardware.
+├── *_best.pt
+├── model_comparison.csv
+├── model_comparison.json
+├── classification_report.json
+└── gradcam.png
+```
 
-- **CPU-only**: approximately **10-24+ hours** for all 4 models at 20 epochs.
-- **Mid-range GPU (6-8 GB VRAM)**: typically **2-6 hours**.
-- **High-end GPU**: often **under 2-3 hours**.
+---
 
-If you need faster iteration:
+## 🎯 Results
 
-- train a single model first:
-  - `python train_compare.py --data-root dataset --output-dir outputs --models densenet121 --epochs 20 --batch-size 32`
-- run a quick smoke test:
-  - `python train_compare.py --data-root dataset --output-dir outputs_smoke --models cnn --epochs 1 --batch-size 16 --num-workers 0`
+✔ DenseNet121 achieved the highest classification performance.
 
-## Suggested Resume Mapping
+✔ Transfer Learning significantly improved accuracy over the custom CNN.
 
-You can directly map this repository to points like:
+✔ Grad-CAM generated interpretable heatmaps highlighting clinically relevant regions.
 
-- built a multi-class PyTorch chest X-ray classifier for Pneumonia, COVID-19, and Tuberculosis,
-- compared CNN, ResNet50, DenseNet121, and EfficientNet,
-- used transfer learning, heavy augmentation, and Grad-CAM for explainability.
+---
 
-Use `outputs/model_comparison.csv` for final top-1 test accuracy numbers.
+## 📸 Sample Outputs
 
-## Reproducibility
+### Grad-CAM
 
-- Fixed seed in training script: `torch.manual_seed(42)`.
-- Deterministic checkpointing of best validation model.
-- Full metrics exported per model for transparent comparison.
+> Add Grad-CAM image here
+
+```
+images/gradcam.png
+```
+
+### Confusion Matrix
+
+> Add confusion matrix here
+
+```
+images/confusion_matrix.png
+```
+
+### Accuracy Plot
+
+> Add training graph here
+
+```
+images/training_curve.png
+```
+
+---
+
+## 📌 Future Improvements
+
+- Vision Transformers (ViT)
+- ConvNeXt
+- Model Quantization
+- ONNX Deployment
+- FastAPI Inference API
+- Streamlit Web Application
+
+---
+
+## 👩‍💻 Author
+
+**Pooja Ratna Sai Sri Teku**
+
+- GitHub: https://github.com/Pooja3706
+- LinkedIn: https://linkedin.com/in/pooja-teku
+
+---
+
+⭐ If you found this project useful, consider giving it a star.
